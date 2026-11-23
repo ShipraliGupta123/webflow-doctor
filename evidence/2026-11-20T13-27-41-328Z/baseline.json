@@ -1,0 +1,94 @@
+{
+  "score": 64,
+  "flows": [
+    {
+      "status": "pass",
+      "durationMs": 160000,
+      "authorDecisions": 0,
+      "credits": 68.9939525,
+      "sessionId": "dd2d98c9-d426-4aed-aff1-e166a133a3cf",
+      "failedChecks": [],
+      "id": "t-1",
+      "name": "Buy buttons reach a working page",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 86000,
+      "authorDecisions": 0,
+      "credits": 29.2533875,
+      "sessionId": "9ecb304f-32ce-4e3a-9501-a03c124a9d74",
+      "failedChecks": [],
+      "id": "t-3",
+      "name": "Desktop hero and product listings",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "fail",
+      "durationMs": 77000,
+      "failedStep": 2,
+      "failureMessage": "The DOM extraction confirmed the hero image has an empty alt attribute.",
+      "diagnosis": {
+        "confirmedSiteBug": true,
+        "bugTitle": "Hero image has empty alternative text",
+        "family": "application_issue",
+        "category": "ui_data_defect",
+        "confidence": 0.96,
+        "rootCause": "The hero image is present on the Brewed home page, but its alt attribute is empty.",
+        "suggestion": "Add a clear, descriptive alt text to the Brewed home-page hero image, then rerun the check."
+      },
+      "authorDecisions": 0,
+      "credits": 28.0418675,
+      "sessionId": "44abc47c-17cd-432f-8de3-06876ad9f723",
+      "failedChecks": [],
+      "id": "t-4",
+      "name": "Hero image alt text",
+      "weight": 2,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 61000,
+      "authorDecisions": 0,
+      "credits": 31.528564999999997,
+      "sessionId": "6387c5ab-369a-454b-9306-01901cabe3f5",
+      "failedChecks": [],
+      "id": "t-5",
+      "name": "Footer contact email link",
+      "weight": 1,
+      "attempts": 1
+    },
+    {
+      "status": "fail",
+      "durationMs": 28000,
+      "failedStep": 1,
+      "failureMessage": "Final verification failed: \"the browser tab title (document.title) is 'Brewed — small-batch coffee gear'\"",
+      "diagnosis": {
+        "confirmedSiteBug": false,
+        "bugTitle": "Browser-title assertion validated from on-page heading",
+        "family": "automation_bug",
+        "category": "agent_misstep",
+        "confidence": 0.91,
+        "rootCause": "The check used what was shown on the page, which matches the expected words, rather than reading the browser tab title requested by the test.",
+        "suggestion": "Update the test to read and compare document.title directly, including the exact dash and spacing, and do not use the page heading as a substitute."
+      },
+      "authorDecisions": 0,
+      "credits": 22.313074999999998,
+      "sessionId": "8ec75c8e-16a6-470a-b0c9-8fe329108c6d",
+      "failedChecks": [
+        {
+          "query": "the browser tab title (document.title) is 'Brewed — small-batch coffee gear'",
+          "expected": "Brewed — small-batch coffee gear",
+          "actual": "Untitled",
+          "analyzer": "title"
+        }
+      ],
+      "id": "t-6",
+      "name": "Home page browser title",
+      "weight": 2,
+      "attempts": 1
+    }
+  ]
+}

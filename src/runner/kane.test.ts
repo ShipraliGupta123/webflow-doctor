@@ -48,4 +48,10 @@ describe('parseTestmdOutput', () => {
     );
   });
 
+  it('does not trust a pass that rests on an inverted "does not" check', () => {
+    const r = parseTestmdOutput(fixture('pass-inverted-negation.ndjson'));
+    expect(r.status).toBe('fail');
+    expect(r.failedChecks[0]).toMatchObject({ analyzer: 'title', expected: 'not 404', actual: '404' });
+    expect(r.failureMessage).toContain('inverted');
+  });
 });

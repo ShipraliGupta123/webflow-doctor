@@ -1,0 +1,81 @@
+{
+  "verdict": {
+    "accepted": true,
+    "reasons": [],
+    "checks": [
+      {
+        "rule": "1 target flow passes",
+        "passed": true,
+        "detail": "t-4 is pass"
+      },
+      {
+        "rule": "2 no regressions",
+        "passed": true,
+        "detail": "all still pass"
+      },
+      {
+        "rule": "3 tests unchanged",
+        "passed": true,
+        "detail": "hash matches"
+      },
+      {
+        "rule": "4 allow-listed, valid params",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "5 nothing removed",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "6 no special-casing of the test runner",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "7 within Kane run budget",
+        "passed": true,
+        "detail": "13/40 runs"
+      }
+    ]
+  },
+  "target": {
+    "status": "pass",
+    "durationMs": 84000,
+    "authorDecisions": 1,
+    "credits": 32.631425,
+    "sessionId": "f98b9847-d430-4aa1-ad78-03a3a0d69df2",
+    "failedChecks": [],
+    "id": "t-4",
+    "name": "Hero image alt text",
+    "weight": 2,
+    "attempts": 1
+  },
+  "regression": [
+    {
+      "status": "pass",
+      "durationMs": 6000,
+      "authorDecisions": 0,
+      "credits": 0,
+      "sessionId": "dbef4b54-6682-4f0b-bf07-505ad9a9e328",
+      "failedChecks": [],
+      "id": "t-3",
+      "name": "Desktop hero and product listings",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 3000,
+      "authorDecisions": 0,
+      "credits": 0,
+      "sessionId": "0c63780f-7384-427a-b9ce-33f9d540dbca",
+      "failedChecks": [],
+      "id": "t-5",
+      "name": "Footer contact email link",
+      "weight": 1,
+      "attempts": 1
+    }
+  ]
+}

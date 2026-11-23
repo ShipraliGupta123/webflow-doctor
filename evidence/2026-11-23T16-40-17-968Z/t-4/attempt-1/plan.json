@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "plan": {
+    "type": "ALT_TEXT",
+    "params": {
+      "assetId": "6afb70b5f814d42288f41ade",
+      "altText": "Freshly brewed coffee in a cup on a café table"
+    },
+    "rationale": "The failing step checks that the hero image's alt attribute is non-empty. The DOM inventory shows the hero asset 6afb70b5f814d42288f41ade (the first image, not a product image) with alt \"\", so setting descriptive alt text on that asset meets the requirement."
+  },
+  "output": {
+    "fixType": "ALT_TEXT",
+    "assetId": "6afb70b5f814d42288f41ade",
+    "altText": "Freshly brewed coffee in a cup on a café table",
+    "collectionId": "",
+    "itemId": "",
+    "field": "",
+    "url": "",
+    "pageId": "",
+    "title": "",
+    "rationale": "The failing step checks that the hero image's alt attribute is non-empty. The DOM inventory shows the hero asset 6afb70b5f814d42288f41ade (the first image, not a product image) with alt \"\", so setting descriptive alt text on that asset meets the requirement."
+  }
+}

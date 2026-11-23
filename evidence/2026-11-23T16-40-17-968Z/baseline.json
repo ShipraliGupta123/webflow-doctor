@@ -1,0 +1,112 @@
+{
+  "score": 36,
+  "flows": [
+    {
+      "status": "fail",
+      "durationMs": 195000,
+      "failedStep": 4,
+      "failureMessage": "Final verification failed: \"the page that opens does not show a 404, \"page not found\", or error message\"",
+      "diagnosis": {
+        "confirmedSiteBug": true,
+        "bugTitle": "Travel Press Buy button opens a 404 page",
+        "family": "application_issue",
+        "category": "navigation_defect",
+        "confidence": 0.99,
+        "rootCause": "The Travel Press Buy button has a broken destination link, so it opens a 404 page.",
+        "suggestion": "Update the Travel Press Buy button to point to the correct live product or checkout page, then confirm the link no longer opens a 404 page."
+      },
+      "authorDecisions": 1,
+      "credits": 84.00992249999999,
+      "sessionId": "fd29bb13-73fa-468d-92c7-168f8358e02d",
+      "failedChecks": [
+        {
+          "query": "the page that opens does not show a 404",
+          "expected": "false",
+          "actual": "true",
+          "analyzer": "textual_visual"
+        }
+      ],
+      "id": "t-1",
+      "name": "Buy buttons reach a working page",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 80000,
+      "authorDecisions": 0,
+      "credits": 28.9360625,
+      "sessionId": "03d184dd-5774-440a-8f6f-3201ea249513",
+      "failedChecks": [],
+      "id": "t-3",
+      "name": "Desktop hero and product listings",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "fail",
+      "durationMs": 118000,
+      "failedStep": 2,
+      "failureMessage": "The hero image's DOM alt attribute is empty, so it cannot satisfy the required non-empty stored value.",
+      "diagnosis": {
+        "confirmedSiteBug": true,
+        "bugTitle": "Hero image is missing descriptive alt text",
+        "family": "application_issue",
+        "category": "ui_data_defect",
+        "confidence": 0.98,
+        "rootCause": "The hero image was published without descriptive alternative text.",
+        "suggestion": "Add a short, meaningful alt description for the homepage hero image, then rerun the check."
+      },
+      "authorDecisions": 2,
+      "credits": 42.4124,
+      "sessionId": "1e4f3267-6b18-4ec7-82bf-95d35647102a",
+      "failedChecks": [],
+      "id": "t-4",
+      "name": "Hero image alt text",
+      "weight": 2,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 50000,
+      "authorDecisions": 0,
+      "credits": 29.957457499999997,
+      "sessionId": "f54e2b8c-92c2-4015-ae0c-8992a3ea9f70",
+      "failedChecks": [],
+      "id": "t-5",
+      "name": "Footer contact email link",
+      "weight": 1,
+      "attempts": 1
+    },
+    {
+      "status": "fail",
+      "durationMs": 33000,
+      "failedStep": 1,
+      "failureMessage": "Final verification failed: \"the browser tab title (document.title) is 'Brewed — small-batch coffee gear'\"",
+      "diagnosis": {
+        "confirmedSiteBug": true,
+        "bugTitle": "Homepage browser title does not match required brand title",
+        "family": "application_issue",
+        "category": "ui_data_defect",
+        "confidence": 0.78,
+        "rootCause": "The page's browser title is set differently from the required title, even though the visible page heading matches the requested wording.",
+        "suggestion": "Update the homepage title metadata so document.title is exactly “Brewed — small-batch coffee gear”, then rerun the title check."
+      },
+      "authorDecisions": 1,
+      "credits": 22.675975,
+      "sessionId": "c6089ce5-ceb2-4334-8965-c7a415a3c73a",
+      "failedChecks": [
+        {
+          "query": "the browser tab title (document.title) is 'Brewed — small-batch coffee gear'",
+          "expected": "Brewed — small-batch coffee gear",
+          "actual": "Untitled",
+          "analyzer": "title"
+        }
+      ],
+      "id": "t-6",
+      "name": "Home page browser title",
+      "weight": 2,
+      "attempts": 1
+    }
+  ]
+}

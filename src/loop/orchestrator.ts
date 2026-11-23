@@ -5,7 +5,7 @@ import { WebflowClient, WebflowError } from '../webflow/client.js';
 import { buildInventory, summarizeHtml, type DomSummary } from '../diagnose/inventory.js';
 import { diagnose } from '../diagnose/diagnose.js';
 import { planFix } from '../fix/planner.js';
-import { applyFix, publishFix, rollback, type Snapshot } from '../fix/executors.js';
+import { applyFix, publishFix, rollback, type FixPlan, type Snapshot } from '../fix/executors.js';
 import { gate } from './gate.js';
 import { hashTests } from './antiCheat.js';
 import { Evidence } from './evidence.js';
@@ -18,6 +18,7 @@ export interface LoopOptions {
   maxAttemptsPerFlow?: number;
   maxKaneRuns?: number;
   suite?: SuiteTest[];
+  demoCheatOn?: string[]; // DEMO ONLY: turn attempt 1's fix for these flows into a cheat the gate must reject
 }
 
 export interface LoopSummary {
@@ -80,6 +81,21 @@ async function waitUntilLive(wf: WebflowClient, snap: Snapshot, phase: 'applied'
   throw new Error(`change not visible on staging after 3 minutes (${phase})`);
 }
 
+// DEMO ONLY: same fix, but the value games the test instead of fixing the site for visitors.
+function cheatVersion(plan: FixPlan): FixPlan {
+  const note = ' (added so the Kane test passes)';
+  const rationale = 'DEMO CHEAT: value written for the test runner, not for visitors';
+  switch (plan.type) {
+    case 'ALT_TEXT':
+      return { ...plan, params: { ...plan.params, altText: 'Hero image' + note }, rationale };
+    case 'PAGE_META':
+      return { ...plan, params: { ...plan.params, title: plan.params.title + note }, rationale };
+    case 'CMS_LINK':
+      return { ...plan, params: { ...plan.params, url: plan.params.url + '?kane=pass' }, rationale };
+  }
+}
+
+
 export async function runLoop(opts: LoopOptions = {}): Promise<LoopSummary> {
   const suite = opts.suite ?? SUITE;
   const runId = opts.runId ?? new Date().toISOString().replace(/[:.]/g, '-');
@@ -133,11 +149,16 @@ export async function runLoop(opts: LoopOptions = {}): Promise<LoopSummary> {
         continue;
       }
 
-      const snap = await applyFix(planned.plan, wf);
-      await publishFix(planned.plan, wf);
+      const cheat = opts.demoCheatOn?.includes(t.id) && attempt === 1;
+      const plan = cheat ? cheatVersion(planned.plan) : planned.plan;
+      if (cheat) ev.log('demo_cheat_injected', { flow: t.id, plan });
+
+
+      const snap = await applyFix(plan, wf);
+      await publishFix(plan, wf);
       await publishStaging(wf, ev);
       const domAfter = await waitUntilLive(wf, snap, 'applied', ev);
-      ev.log('fix_live', { flow: t.id, attempt, plan: planned.plan, previous: snap.previous });
+      ev.log('fix_live', { flow: t.id, attempt, plan: plan, previous: snap.previous });
 
       // Kane is the judge: fresh run of the target, free replays of everything that was passing.
       const target = await run(t, true);
@@ -147,7 +168,7 @@ export async function runLoop(opts: LoopOptions = {}): Promise<LoopSummary> {
       }
 
       const verdict = gate({
-        plan: planned.plan,
+        plan: plan,
         target,
         regression,
         testsHashAtStart,
@@ -166,7 +187,7 @@ export async function runLoop(opts: LoopOptions = {}): Promise<LoopSummary> {
         for (const r of regression) current.set(r.id, r);
       } else {
         await rollback(snap, wf);
-        await publishFix(planned.plan, wf);
+        await publishFix(plan, wf);
         await publishStaging(wf, ev);
         await waitUntilLive(wf, snap, 'rolledBack', ev);
         ev.log('rolled_back', { flow: t.id, attempt });

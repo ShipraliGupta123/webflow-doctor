@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "plan": {
+    "type": "ALT_TEXT",
+    "params": {
+      "assetId": "6afb70b5f814d42288f41ade",
+      "altText": "A cup of coffee on a table"
+    },
+    "rationale": "Kane labeled this an automation bug, but the inventory shows the hero image (asset 6afb70b5f814d42288f41ade) has an empty alt attribute, so it cannot describe the image. Kane's screenshot shows a coffee cup on a table, so a matching description fixes the real defect."
+  },
+  "output": {
+    "fixType": "ALT_TEXT",
+    "assetId": "6afb70b5f814d42288f41ade",
+    "altText": "A cup of coffee on a table",
+    "collectionId": "",
+    "itemId": "",
+    "field": "",
+    "url": "",
+    "pageId": "",
+    "title": "",
+    "rationale": "Kane labeled this an automation bug, but the inventory shows the hero image (asset 6afb70b5f814d42288f41ade) has an empty alt attribute, so it cannot describe the image. Kane's screenshot shows a coffee cup on a table, so a matching description fixes the real defect."
+  }
+}

@@ -39,6 +39,8 @@ export function parseTestmdOutput(ndjson: string): ParsedRun {
   let failedRunEnd: KaneEvent | undefined;
   let failedStep: number | undefined;
   let credits = 0;
+  const allChecks: KaneEvent[] = [];
+
 
   for (const line of ndjson.split('\n')) {
     const text = line.trim();
@@ -64,13 +66,14 @@ export function parseTestmdOutput(ndjson: string): ParsedRun {
         break;
       case 'run_end':
         credits += Number(ev.credits_consumed ?? 0);
+        for (const m of Object.values(ev.context?.memory ?? {})) allChecks.push(m as KaneEvent);
         if (ev.status === 'failed') failedRunEnd = ev;
         break;
       // every other event type is ignored on purpose — Kane adds new ones over time
     }
   }
 
-  const status: ParsedRun['status'] = !done
+  const rawStatus: ParsedRun['status'] = !done
     ? 'error' // Kane exited without finishing (crash, auth problem, killed)
     : done.overall_status === 'passed'
       ? 'pass'
@@ -78,7 +81,21 @@ export function parseTestmdOutput(ndjson: string): ParsedRun {
         ? 'fail'
         : 'error';
 
-    const verdict = failedRunEnd?.verdict;
+  // Kane sometimes drops the "not" when it compiles an assertion: "does not show a 404" became
+  // `title contains '404'` → PASS on a real 404 page. A pass that rests on such a check is not a pass.
+  const NEGATED = /\b(not|no|never|without)\b|n't\b/i;
+  const invertedChecks = allChecks
+    .filter((m) => NEGATED.test(String(m.condition ?? m.query ?? '')))
+    .filter((m) => m.operator === 'contains' && String(m.reasoning ?? '').includes('PASS'))
+    .map((m) => ({
+      query: String(m.condition ?? m.query ?? ''),
+      expected: `not ${m.expected_value}`,
+      actual: String(m.extracted_value ?? ''),
+      analyzer: String(m.analyzer_type ?? ''),
+    }));
+  const status: ParsedRun['status'] = rawStatus === 'pass' && invertedChecks.length ? 'fail' : rawStatus;
+
+  const verdict = failedRunEnd?.verdict;
   const diagnosis: KaneDiagnosis | undefined =
     status === 'fail'
       ? {
@@ -94,20 +111,27 @@ export function parseTestmdOutput(ndjson: string): ParsedRun {
 
   // The individual checks that failed: what Kane expected vs what it actually saw.
   const memory: Record<string, any> = failedRunEnd?.context?.memory ?? {};
-  const failedChecks = Object.values(memory)
-    .filter((m: any) => typeof m?.reasoning === 'string' && m.reasoning.includes('FAIL'))
-    .map((m: any) => ({
-      query: String(m.condition ?? m.query ?? ''),
-      expected: String(m.expected_value ?? ''),
-      actual: String(m.extracted_value ?? ''),
-      analyzer: String(m.analyzer_type ?? ''),
-    }));
+  const failedChecks = [
+    ...invertedChecks,
+    ...Object.values(memory)
+      .filter((m: any) => typeof m?.reasoning === 'string' && m.reasoning.includes('FAIL'))
+      .map((m: any) => ({
+        query: String(m.condition ?? m.query ?? ''),
+        expected: String(m.expected_value ?? ''),
+        actual: String(m.extracted_value ?? ''),
+        analyzer: String(m.analyzer_type ?? ''),
+      })),
+  ];
 
   return {
     status,
     durationMs: Math.round(Number(done?.duration_s ?? 0) * 1000),
     failedStep,
-    failureMessage: failedRunEnd?.reason,
+    failureMessage:
+      failedRunEnd?.reason ??
+      (invertedChecks.length
+        ? `Kane passed an inverted check: "${invertedChecks[0]!.query}" was evaluated as contains '${invertedChecks[0]!.expected.slice(4)}'`
+        : undefined),
     diagnosis,
     authorDecisions: Number(summary?.steps?.author_decisions ?? 0),
     credits,

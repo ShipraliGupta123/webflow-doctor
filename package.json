@@ -10,9 +10,9 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "doctor": "tsx --env-file=.env src/cli/doctor.ts"
+    "doctor": "tsx --env-file=.env src/cli/doctor.ts",
+    "demo": "tsx scripts/demo.ts"
   },
-
   "devDependencies": {
     "@types/node": "^26.6.6",
     "tsx": "^4.23.15",

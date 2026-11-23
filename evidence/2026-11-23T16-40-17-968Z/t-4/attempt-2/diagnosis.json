@@ -1,0 +1,121 @@
+{
+  "flowId": "t-4",
+  "flowName": "Hero image alt text",
+  "testPath": ".testmuai/tests/brewed-hero-image-exposes-descriptive-non-empty-alt-text_test.md",
+  "failedStep": 3,
+  "failedStepText": "On the Brewed home-page hero, compare the hero image's alt text with what the image visibly shows, then assert the alt text describes that image.",
+  "failureMessage": "Final verification failed: \"the alt text describes that image\"",
+  "failedChecks": [
+    {
+      "query": "the Brewed home-page hero image's alt text describes what the image visibly shows",
+      "expected": "true",
+      "actual": "false",
+      "analyzer": "visual"
+    }
+  ],
+  "kane": {
+    "confirmedSiteBug": false,
+    "bugTitle": "Hero alt-text assertion lacks captured comparison evidence",
+    "family": "automation_bug",
+    "category": "agent_misstep",
+    "confidence": 0.86,
+    "rootCause": "The screenshot shows a coffee cup on a table, but the run evidence never records the hero image’s actual alt text. Without that text, the agent could not reliably compare it with the image.",
+    "suggestion": "Update the run to read and record the hero image’s alt attribute, then compare that exact text with the visible image before asserting the result."
+  },
+  "inventory": {
+    "stagingUrl": "https://webflow-doctor-demo.webflow.io",
+    "pages": [
+      {
+        "pageId": "6afb6f40015a6fa143a72dd0",
+        "title": "Home",
+        "slug": null,
+        "seoTitle": "Untitled"
+      }
+    ],
+    "cmsItems": [
+      {
+        "collectionId": "6afbef72ddd8aeed2da51e10",
+        "collectionName": "Products",
+        "itemId": "6afbf088f45b0ed3cc52f6e5",
+        "name": "Travel Press",
+        "fields": {
+          "blurb": "A full French press that fits in a backpack pocket. Brews anywhere, cleans up in seconds.",
+          "buy-link": "https://webflow.com/404-this-page-is-gone",
+          "name": "Travel Press",
+          "slug": "travel-press"
+        }
+      },
+      {
+        "collectionId": "6afbef72ddd8aeed2da51e10",
+        "collectionName": "Products",
+        "itemId": "6afbf042b1411e25d8ed07ca",
+        "name": "Burr Grinder",
+        "fields": {
+          "blurb": "Forty grind settings from espresso-fine to French-press coarse. Quiet, consistent, compact.",
+          "buy-link": "https://webflow.com",
+          "name": "Burr Grinder",
+          "slug": "burr-grinder"
+        }
+      },
+      {
+        "collectionId": "6afbef72ddd8aeed2da51e10",
+        "collectionName": "Products",
+        "itemId": "6afbeffe76a47b56acdf6c49",
+        "name": "Pour-over Kettle",
+        "fields": {
+          "blurb": "Gooseneck spout for a slow, precise pour. Holds 1L and heats in under three minutes.",
+          "buy-link": "https://webflow.com",
+          "name": "Pour-over Kettle",
+          "slug": "pour-over-kettle"
+        }
+      }
+    ],
+    "dom": {
+      "title": "Untitled",
+      "images": [
+        {
+          "assetId": "6afb70b5f814d42288f41ade",
+          "alt": "",
+          "src": "https://cdn.prod.website-files.com/6afb6f3f015a6fa143a72dc5/6afb70b5f814d42288f41ade_CA4A5845e.webp"
+        },
+        {
+          "assetId": "6afbf085ac2425c52be3bb8b",
+          "alt": "Travel Press",
+          "src": "https://cdn.prod.website-files.com/6afbef71ad794079cf9e57d3/6afbf085ac2425c52be3bb8b_Press.webp"
+        },
+        {
+          "assetId": "6afbf02fe7aa6b7dd1424a6e",
+          "alt": "Burr Grinder",
+          "src": "https://cdn.prod.website-files.com/6afbef71ad794079cf9e57d3/6afbf02fe7aa6b7dd1424a6e_Grinder.jpeg"
+        },
+        {
+          "assetId": "6afbefaf49543ed797ab92a5",
+          "alt": "Pour-over Kettle",
+          "src": "https://cdn.prod.website-files.com/6afbef71ad794079cf9e57d3/6afbefaf49543ed797ab92a5_kettle.webp"
+        }
+      ],
+      "links": [
+        {
+          "href": "#products",
+          "text": "Shop now"
+        },
+        {
+          "href": "https://webflow.com/404-this-page-is-gone",
+          "text": "Buy"
+        },
+        {
+          "href": "https://webflow.com",
+          "text": "Buy"
+        },
+        {
+          "href": "https://webflow.com",
+          "text": "Buy"
+        },
+        {
+          "href": "mailto:hello@brewed.example.com",
+          "text": "hello@brewed.example.com"
+        }
+      ]
+    }
+  }
+}

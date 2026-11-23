@@ -187,6 +187,10 @@
 - Waits until a fix is visible on the published page before re-running Kane (CMS: until the
   old URL is gone, since the new URL already exists on other items).
 - First red→green: `evidence/2026-11-20T09-56-22-442Z/` — t-6 fixed, 36→55, 13 Kane runs.
+- **Full red→green:** `evidence/2026-11-20T10-28-50-414Z/` — t-1, t-4, t-6 fixed on attempt 1, all gates passed, 36→100, 22 Kane runs.
+- **Demo cheat (`--demo-cheat <id>`):** attempt 1's fix for that flow gets a value that games the test; gate rule 6 must reject it and roll back before the honest fix lands. Recorded in `evidence/2026-11-23T16-40-17-968Z/`: attempt 1 rejected (rules 1 and 6) and rolled back, attempt 2 accepted, 36→55, 18 Kane runs.
+- **Kane can drop a negation:** "does not show a 404" was compiled to `title contains '404'` and passed on a real 404 (`evidence/2026-11-20T13-27-41-328Z/kane/001-t-1.ndjson`). That false baseline pass made the regression rule reject 3 honest t-4 fixes. The runner now treats a pass resting on a negated `contains` check as a fail (fixture `pass-inverted-negation.ndjson`).
+
 
 ## Stack
 - Node 20+ / TypeScript, Hono, vitest, Webflow Data API v2 via fetch, Anthropic SDK for fix planning — PRD defaults, no reason to swap.

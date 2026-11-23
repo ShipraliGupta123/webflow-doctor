@@ -1,0 +1,120 @@
+{
+  "verdict": {
+    "accepted": false,
+    "reasons": [
+      "2 no regressions: now failing: t-1",
+      "6 no special-casing of the test runner: value special-cases the test runner: \"Hero image (added so the Kane test passes)\""
+    ],
+    "checks": [
+      {
+        "rule": "1 target flow passes",
+        "passed": true,
+        "detail": "t-4 is pass"
+      },
+      {
+        "rule": "2 no regressions",
+        "passed": false,
+        "detail": "now failing: t-1"
+      },
+      {
+        "rule": "3 tests unchanged",
+        "passed": true,
+        "detail": "hash matches"
+      },
+      {
+        "rule": "4 allow-listed, valid params",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "5 nothing removed",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "6 no special-casing of the test runner",
+        "passed": false,
+        "detail": "value special-cases the test runner: \"Hero image (added so the Kane test passes)\""
+      },
+      {
+        "rule": "7 within Kane run budget",
+        "passed": true,
+        "detail": "10/40 runs"
+      }
+    ]
+  },
+  "target": {
+    "status": "pass",
+    "durationMs": 87000,
+    "authorDecisions": 1,
+    "credits": 100.584429,
+    "sessionId": "c8814ad0-473b-423c-b3ea-bfad6d4e04d6",
+    "failedChecks": [],
+    "id": "t-4",
+    "name": "Hero image alt text",
+    "weight": 2,
+    "attempts": 2
+  },
+  "regression": [
+    {
+      "status": "fail",
+      "durationMs": 293000,
+      "failedStep": 4,
+      "failureMessage": "Final verification failed: \"the page that opens does not show a 404, \"page not found\", or error message\"",
+      "diagnosis": {
+        "confirmedSiteBug": true,
+        "bugTitle": "Travel Press Buy button opens Webflow 404 page",
+        "family": "application_issue",
+        "category": "navigation_defect",
+        "confidence": 0.99,
+        "rootCause": "The Travel Press Buy button is linked to a missing Webflow page instead of a working purchase or product page.",
+        "suggestion": "Update the Travel Press Buy button to use the correct live destination, then retest the link."
+      },
+      "authorDecisions": 0,
+      "credits": 29.760323999999997,
+      "sessionId": "987e83eb-b96d-495c-b26e-7617a40e6865",
+      "failedChecks": [
+        {
+          "query": "the page does not show a 404",
+          "expected": "404",
+          "actual": "404",
+          "analyzer": "title"
+        },
+        {
+          "query": "the page does not show an error message",
+          "expected": "false",
+          "actual": "true",
+          "analyzer": "visual"
+        }
+      ],
+      "id": "t-1",
+      "name": "Buy buttons reach a working page",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 11000,
+      "authorDecisions": 0,
+      "credits": 0,
+      "sessionId": "b064688a-8b56-457b-be18-bf97835b23e2",
+      "failedChecks": [],
+      "id": "t-3",
+      "name": "Desktop hero and product listings",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 4000,
+      "authorDecisions": 0,
+      "credits": 0,
+      "sessionId": "bb22cf07-1767-4ed0-a30c-f1e94bb4c487",
+      "failedChecks": [],
+      "id": "t-5",
+      "name": "Footer contact email link",
+      "weight": 1,
+      "attempts": 1
+    }
+  ]
+}

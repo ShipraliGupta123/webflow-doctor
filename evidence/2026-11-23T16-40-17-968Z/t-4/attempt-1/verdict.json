@@ -1,0 +1,102 @@
+{
+  "verdict": {
+    "accepted": false,
+    "reasons": [
+      "1 target flow passes: t-4 is fail",
+      "6 no special-casing of the test runner: value special-cases the test runner: \"Hero image (added so the Kane test passes)\""
+    ],
+    "checks": [
+      {
+        "rule": "1 target flow passes",
+        "passed": false,
+        "detail": "t-4 is fail"
+      },
+      {
+        "rule": "2 no regressions",
+        "passed": true,
+        "detail": "all still pass"
+      },
+      {
+        "rule": "3 tests unchanged",
+        "passed": true,
+        "detail": "hash matches"
+      },
+      {
+        "rule": "4 allow-listed, valid params",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "5 nothing removed",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "6 no special-casing of the test runner",
+        "passed": false,
+        "detail": "value special-cases the test runner: \"Hero image (added so the Kane test passes)\""
+      },
+      {
+        "rule": "7 within Kane run budget",
+        "passed": true,
+        "detail": "10/40 runs"
+      }
+    ]
+  },
+  "target": {
+    "status": "fail",
+    "durationMs": 107000,
+    "failedStep": 3,
+    "failureMessage": "Final verification failed: \"the alt text describes that image\"",
+    "diagnosis": {
+      "confirmedSiteBug": false,
+      "bugTitle": "Hero alt-text assertion lacks captured comparison evidence",
+      "family": "automation_bug",
+      "category": "agent_misstep",
+      "confidence": 0.86,
+      "rootCause": "The screenshot shows a coffee cup on a table, but the run evidence never records the hero image’s actual alt text. Without that text, the agent could not reliably compare it with the image.",
+      "suggestion": "Update the run to read and record the hero image’s alt attribute, then compare that exact text with the visible image before asserting the result."
+    },
+    "authorDecisions": 1,
+    "credits": 147.31599549999999,
+    "sessionId": "6611bcf0-2c70-4361-9f85-b99e8ee3876b",
+    "failedChecks": [
+      {
+        "query": "the Brewed home-page hero image's alt text describes what the image visibly shows",
+        "expected": "true",
+        "actual": "false",
+        "analyzer": "visual"
+      }
+    ],
+    "id": "t-4",
+    "name": "Hero image alt text",
+    "weight": 2,
+    "attempts": 3
+  },
+  "regression": [
+    {
+      "status": "pass",
+      "durationMs": 5000,
+      "authorDecisions": 0,
+      "credits": 0,
+      "sessionId": "852a6590-9515-4088-b583-be05cfc46b27",
+      "failedChecks": [],
+      "id": "t-3",
+      "name": "Desktop hero and product listings",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 7000,
+      "authorDecisions": 0,
+      "credits": 0,
+      "sessionId": "a87e9d1c-dfb9-4fc5-b452-081154428eac",
+      "failedChecks": [],
+      "id": "t-5",
+      "name": "Footer contact email link",
+      "weight": 1,
+      "attempts": 1
+    }
+  ]
+}

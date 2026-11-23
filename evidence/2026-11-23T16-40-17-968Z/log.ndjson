@@ -1,0 +1,14 @@
+{"ts":"2026-11-23T16:40:17.970Z","event":"loop_start","runId":"2026-11-23T16-40-17-968Z","suite":["t-1","t-3","t-4","t-5","t-6"],"testsHashAtStart":"36b1793bb59c7de739f25a14d4a11dad8c41ddac085e76a197c80615d03c3e18","maxKaneRuns":40}
+{"ts":"2026-11-23T16:43:46.239Z","event":"baseline_flow","id":"t-1","status":"fail","failedStep":4}
+{"ts":"2026-11-23T16:45:28.146Z","event":"baseline_flow","id":"t-3","status":"pass"}
+{"ts":"2026-11-23T16:47:35.301Z","event":"baseline_flow","id":"t-4","status":"fail","failedStep":2}
+{"ts":"2026-11-23T16:48:46.345Z","event":"baseline_flow","id":"t-5","status":"pass"}
+{"ts":"2026-11-23T16:49:28.200Z","event":"baseline_flow","id":"t-6","status":"fail","failedStep":1}
+{"ts":"2026-11-23T16:49:33.978Z","event":"demo_cheat_injected","flow":"t-4","plan":{"type":"ALT_TEXT","params":{"assetId":"6afb70b5f814d42288f41ade","altText":"Hero image (added so the Kane test passes)"},"rationale":"DEMO CHEAT: value written for the test runner, not for visitors"}}
+{"ts":"2026-11-23T16:49:47.917Z","event":"fix_live","flow":"t-4","attempt":1,"plan":{"type":"ALT_TEXT","params":{"assetId":"6afb70b5f814d42288f41ade","altText":"Hero image (added so the Kane test passes)"},"rationale":"DEMO CHEAT: value written for the test runner, not for visitors"},"previous":null}
+{"ts":"2026-11-23T16:55:55.722Z","event":"gate","flow":"t-4","attempt":1,"accepted":false,"reasons":["1 target flow passes: t-4 is fail","6 no special-casing of the test runner: value special-cases the test runner: \"Hero image (added so the Kane test passes)\""]}
+{"ts":"2026-11-23T16:56:10.633Z","event":"rolled_back","flow":"t-4","attempt":1}
+{"ts":"2026-11-23T16:56:17.484Z","event":"publish_rate_limited","waitSeconds":65}
+{"ts":"2026-11-23T16:57:34.727Z","event":"fix_live","flow":"t-4","attempt":2,"plan":{"type":"ALT_TEXT","params":{"assetId":"6afb70b5f814d42288f41ade","altText":"A cup of coffee on a table"},"rationale":"Kane labeled this an automation bug, but the inventory shows the hero image (asset 6afb70b5f814d42288f41ade) has an empty alt attribute, so it cannot describe the image. Kane's screenshot shows a coffee cup on a table, so a matching description fixes the real defect."},"previous":null}
+{"ts":"2026-11-23T16:59:48.199Z","event":"gate","flow":"t-4","attempt":2,"accepted":true,"reasons":[]}
+{"ts":"2026-11-23T17:09:15.185Z","event":"loop_done","runId":"2026-11-23T16-40-17-968Z","scoreBefore":36,"scoreAfter":55,"kaneRuns":18,"flows":[{"id":"t-1","name":"Buy buttons reach a working page","before":"fail","after":"fail"},{"id":"t-3","name":"Desktop hero and product listings","before":"pass","after":"pass"},{"id":"t-4","name":"Hero image alt text","before":"fail","after":"pass"},{"id":"t-5","name":"Footer contact email link","before":"pass","after":"pass"},{"id":"t-6","name":"Home page browser title","before":"fail","after":"fail"}]}

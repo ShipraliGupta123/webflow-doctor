@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "plan": {
+    "type": "ALT_TEXT",
+    "params": {
+      "assetId": "6afb70b5f814d42288f41ade",
+      "altText": "Coffee brewing setup with freshly brewed coffee"
+    },
+    "rationale": "The test checks that the Brewed hero image has descriptive, non-empty alt text, and the DOM shows the first (hero) image, asset 6afb70b5f814d42288f41ade, with alt=\"\" while every product image already has alt text. The image itself isn't visible to me, so this description is inferred from the coffee-shop context and should be checked against the actual photo."
+  },
+  "output": {
+    "fixType": "ALT_TEXT",
+    "assetId": "6afb70b5f814d42288f41ade",
+    "altText": "Coffee brewing setup with freshly brewed coffee",
+    "collectionId": "",
+    "itemId": "",
+    "field": "",
+    "url": "",
+    "pageId": "",
+    "title": "",
+    "rationale": "The test checks that the Brewed hero image has descriptive, non-empty alt text, and the DOM shows the first (hero) image, asset 6afb70b5f814d42288f41ade, with alt=\"\" while every product image already has alt text. The image itself isn't visible to me, so this description is inferred from the coffee-shop context and should be checked against the actual photo."
+  }
+}

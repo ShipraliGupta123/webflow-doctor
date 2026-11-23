@@ -1,0 +1,113 @@
+{
+  "verdict": {
+    "accepted": false,
+    "reasons": [
+      "2 no regressions: now failing: t-1"
+    ],
+    "checks": [
+      {
+        "rule": "1 target flow passes",
+        "passed": true,
+        "detail": "t-4 is pass"
+      },
+      {
+        "rule": "2 no regressions",
+        "passed": false,
+        "detail": "now failing: t-1"
+      },
+      {
+        "rule": "3 tests unchanged",
+        "passed": true,
+        "detail": "hash matches"
+      },
+      {
+        "rule": "4 allow-listed, valid params",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "5 nothing removed",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "6 no special-casing of the test runner",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "7 within Kane run budget",
+        "passed": true,
+        "detail": "14/40 runs"
+      }
+    ]
+  },
+  "target": {
+    "status": "pass",
+    "durationMs": 87000,
+    "authorDecisions": 0,
+    "credits": 37.092535,
+    "sessionId": "ef445791-34d6-4dd0-8daf-f52effcbf45e",
+    "failedChecks": [],
+    "id": "t-4",
+    "name": "Hero image alt text",
+    "weight": 2,
+    "attempts": 1
+  },
+  "regression": [
+    {
+      "status": "fail",
+      "durationMs": 167000,
+      "failedStep": 4,
+      "failureMessage": "Final verification failed: \"the page that opens does not show a 404, \"page not found\", or error message\"",
+      "diagnosis": {
+        "confirmedSiteBug": true,
+        "bugTitle": "Travel Press Buy button leads to a 404 page",
+        "family": "application_issue",
+        "category": "navigation_defect",
+        "confidence": 0.99,
+        "rootCause": "The Travel Press Buy link is set to a destination that no longer exists.",
+        "suggestion": "Update the Travel Press Buy button to point to the intended live product or checkout page, then verify that the new destination loads without a 404."
+      },
+      "authorDecisions": 1,
+      "credits": 28.6881315,
+      "sessionId": "5e414cc5-dc35-4ba4-9a1b-b83d9d9437c8",
+      "failedChecks": [
+        {
+          "query": "the page that opens does not show a 404",
+          "expected": "false",
+          "actual": "true",
+          "analyzer": "textual_visual"
+        }
+      ],
+      "id": "t-1",
+      "name": "Buy buttons reach a working page",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 10000,
+      "authorDecisions": 0,
+      "credits": 0,
+      "sessionId": "90a43a20-355b-4bb1-b070-490e9810417d",
+      "failedChecks": [],
+      "id": "t-3",
+      "name": "Desktop hero and product listings",
+      "weight": 3,
+      "attempts": 1
+    },
+    {
+      "status": "pass",
+      "durationMs": 4000,
+      "authorDecisions": 0,
+      "credits": 0,
+      "sessionId": "7961fe7d-f288-40ad-b64f-22603be1bbee",
+      "failedChecks": [],
+      "id": "t-5",
+      "name": "Footer contact email link",
+      "weight": 1,
+      "attempts": 1
+    }
+  ]
+}
