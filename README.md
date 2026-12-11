@@ -4,6 +4,8 @@
 
 🎥 **Demo video (4 min):** https://drive.google.com/file/d/1YzpDxiAcNMsXcRHh7Q_QQOSycJCxZJBK/view?usp=sharing
 
+Built for the Kane CLI Online Hackathon by TestMu AI (Nov 2026).
+
 Webflow Doctor tests a Webflow **staging** site with [Kane CLI](https://www.testmuai.com/), asks Claude to plan a fix from a short allow-list, applies the fix through the Webflow Data API, and has Kane run the tests again. A fix is kept only if Kane's fresh re-run passes and a 7-rule gate agrees. If either check fails, the previous value is restored.
 
 On the demo site, the loop takes the suite from **36 → 100**. It fixes three planted bugs (a broken CMS Buy link, missing hero alt text and a wrong page title) in 22 Kane runs, with every fix accepted on the first attempt ([evidence](evidence/2026-11-20T10-28-50-414Z/)).
